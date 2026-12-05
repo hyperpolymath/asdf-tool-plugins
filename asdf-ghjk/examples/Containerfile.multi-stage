@@ -2,7 +2,7 @@
 # This reduces final image size by only including necessary files
 
 # Build stage
-FROM cgr.dev/chainguard/wolfi-base:22.04 AS builder
+FROM cgr.dev/chainguard/wolfi-base:latest AS builder
 
 # Install build dependencies
 RUN apt-get update && apk add --no-cache -y \
@@ -37,7 +37,7 @@ COPY . .
 RUN ghjk run build
 
 # Production stage
-FROM cgr.dev/chainguard/wolfi-base:22.04
+FROM cgr.dev/chainguard/wolfi-base:latest
 
 # Install only runtime dependencies
 RUN apt-get update && apk add --no-cache -y \
